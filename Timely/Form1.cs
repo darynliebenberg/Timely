@@ -12,26 +12,29 @@ namespace Timely
 {
     public partial class MainForm : Form
     {
-        private Thread _captureThread;
-        private bool _running;
-        private int _intervalMs;
+        readonly Screen[] screens = Screen.AllScreens;
 
-        private readonly Thread _previewThread;
-        private readonly bool _preview = true;
-        private int _previewInterval;
-
+        // Display Capture
         Rectangle captureRectangle;
         int left;
         int top;
+
+        // Variables related to the Preview
+        private readonly Thread _previewThread;
+        private readonly bool _preview = true;
+        private int _previewInterval;       
 
         private Bitmap _frontBuffer;  // currently displayed
         private Bitmap _backBuffer;   // used for next frame
         private readonly object _lock = new object();
 
-        VideoFileWriter writer;
-        private Bitmap _captureBuffer;
+        // Variables related to capturing and storing
+        private Thread _captureThread;
+        private bool _running;
+        private int _intervalMs;
 
-        readonly Screen[] screens = Screen.AllScreens;
+        VideoFileWriter writer;
+        private Bitmap _captureBuffer;    
 
         #region DisplayNames
         // This code block is used to determine the display names of all connected displays
@@ -183,6 +186,7 @@ namespace Timely
             int width = captureRectangle.Width;
             int height = captureRectangle.Height;
 
+
             _frontBuffer = new Bitmap(width, height, PixelFormat.Format32bppArgb);
             _backBuffer = new Bitmap(width, height, PixelFormat.Format32bppArgb);
             _captureBuffer = new Bitmap(width, height, PixelFormat.Format24bppRgb);
@@ -226,17 +230,13 @@ namespace Timely
 
         private void PauseButton_Click(object sender, EventArgs e)
         {
+            PauseButtonFlashTimer.Enabled = _running;
+
             _running = !_running;
             if (_running)
-            {
-                PauseButtonFlashTimer.Enabled = false;
+            {               
                 PauseButton.BackgroundImage = Properties.Resources.PauseButton;
             }
-            else
-            {
-                PauseButtonFlashTimer.Enabled = true;
-            }
-
         }
 
         private bool flash = true;
