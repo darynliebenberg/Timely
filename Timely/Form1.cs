@@ -33,6 +33,7 @@ namespace Timely
         private Thread _captureThread;
         private bool _running;
         private int _intervalMs;
+        private readonly ManualResetEventSlim _pauseEvent = new ManualResetEventSlim(true); // Used for pausing
 
         VideoFileWriter writer;
         private Bitmap _captureBuffer;    
@@ -107,7 +108,7 @@ namespace Timely
             int frameRate = (int)FrameRateInput.Value;
 
             writer = new VideoFileWriter();
-            writer.Open(name, captureRectangle.Width, captureRectangle.Height, frameRate, VideoCodec.MPEG4);
+            writer.Open(name, captureRectangle.Width, captureRectangle.Height, frameRate, VideoCodec.MPEG4, 20000000);
 
             // CaptureRateCategory.SelectedIndex corresponds to seconds (1), minutes (60), and hours (3600)
             _intervalMs = (int)CaptureRateValue.Value * (int)Math.Pow(60, CaptureRateCategory.SelectedIndex) * 1000;
@@ -129,6 +130,9 @@ namespace Timely
         {
             while (_running)
             {
+                // Wait here while paused
+                _pauseEvent.Wait();
+
                 var start = Environment.TickCount;
 
                 CaptureAndWriteFrame();
@@ -234,12 +238,21 @@ namespace Timely
 
         private void PauseButton_Click(object sender, EventArgs e)
         {
-            PauseButtonFlashTimer.Enabled = _running;
+            bool isActive = _pauseEvent.IsSet;
+            PauseButtonFlashTimer.Enabled = isActive;
 
-            _running = !_running;
-            if (_running)
-            {               
-                PauseButton.BackgroundImage = Properties.Resources.PauseButton;
+            if (isActive)
+            {
+                // Pause Video Capture
+                _pauseEvent.Reset();
+                Icon = Resources.Timely_Pause_Icon;
+            }
+            else
+            {
+                // Resume Video Capture
+                _pauseEvent.Set();
+                Icon = Resources.Timely_Record_Icon;
+                PauseButton.BackgroundImage = Resources.PauseButton;
             }
         }
 
