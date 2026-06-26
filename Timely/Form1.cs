@@ -6,6 +6,7 @@ using System.IO;
 using System.Runtime.InteropServices;
 using System.Threading;
 using System.Windows.Forms;
+using Timely.Properties;
 using WindowsDisplayAPI.DisplayConfig;
 
 namespace Timely
@@ -118,7 +119,9 @@ namespace Timely
             };
             _captureThread.Start();
 
-            RecordButton.BackgroundImage = Properties.Resources.ActiveRecordingButton;
+            RecordButton.BackgroundImage = Resources.ActiveRecordingButton;
+            Icon = Resources.Timely_Record_Icon;
+
             ChangeButtonEnabled(false);
         }
 
@@ -158,7 +161,8 @@ namespace Timely
             writer.Close();
             writer.Dispose();
 
-            RecordButton.BackgroundImage = Properties.Resources.RecordingButton;
+            RecordButton.BackgroundImage = Resources.RecordingButton;
+            Icon = Resources.Timely_Icon;
 
             ChangeButtonEnabled(true);
             Cursor = Cursors.Default;
@@ -243,7 +247,7 @@ namespace Timely
 
         private void PauseButtonFlashTimer_Tick(object sender, EventArgs e)
         {
-            PauseButton.BackgroundImage = flash ? Properties.Resources.PauseButtonFlash : Properties.Resources.PauseButton;
+            PauseButton.BackgroundImage = flash ? Resources.PauseButtonFlash : Resources.PauseButton;
             flash = !flash;
         }
 

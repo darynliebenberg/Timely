@@ -32,28 +32,28 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MainForm));
             this.MainPanel = new System.Windows.Forms.Panel();
             this.ControlsGroupBox = new System.Windows.Forms.GroupBox();
+            this.PauseButton = new System.Windows.Forms.Button();
+            this.StopButton = new System.Windows.Forms.Button();
+            this.RecordButton = new System.Windows.Forms.Button();
             this.PreviewGroupBox = new System.Windows.Forms.GroupBox();
+            this.PreviewPictureBox = new Timely.SmoothPictureBox();
             this.SettingsGroupBox = new System.Windows.Forms.GroupBox();
+            this.CaptureRateCategory = new System.Windows.Forms.ComboBox();
+            this.CaptureRateValue = new System.Windows.Forms.NumericUpDown();
+            this.CaptureRateLabel = new System.Windows.Forms.Label();
             this.FrameRateInput = new System.Windows.Forms.NumericUpDown();
             this.FrameRateLabel = new System.Windows.Forms.Label();
             this.CaptureDeviceLabel = new System.Windows.Forms.Label();
             this.CaptureDeviceSelector = new System.Windows.Forms.ComboBox();
             this.PauseButtonFlashTimer = new System.Windows.Forms.Timer(this.components);
-            this.PauseButton = new System.Windows.Forms.Button();
-            this.StopButton = new System.Windows.Forms.Button();
-            this.RecordButton = new System.Windows.Forms.Button();
-            this.PreviewPictureBox = new Timely.SmoothPictureBox();
-            this.CaptureRateLabel = new System.Windows.Forms.Label();
-            this.CaptureRateValue = new System.Windows.Forms.NumericUpDown();
-            this.CaptureRateCategory = new System.Windows.Forms.ComboBox();
             this.InactivityTimer = new System.Windows.Forms.Timer(this.components);
             this.MainPanel.SuspendLayout();
             this.ControlsGroupBox.SuspendLayout();
             this.PreviewGroupBox.SuspendLayout();
-            this.SettingsGroupBox.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.FrameRateInput)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.PreviewPictureBox)).BeginInit();
+            this.SettingsGroupBox.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.CaptureRateValue)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.FrameRateInput)).BeginInit();
             this.SuspendLayout();
             // 
             // MainPanel
@@ -83,6 +83,48 @@
             this.ControlsGroupBox.TabStop = false;
             this.ControlsGroupBox.Text = "Controls";
             // 
+            // PauseButton
+            // 
+            this.PauseButton.BackgroundImage = global::Timely.Properties.Resources.PauseButton;
+            this.PauseButton.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.PauseButton.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.PauseButton.Enabled = false;
+            this.PauseButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.PauseButton.Location = new System.Drawing.Point(150, 22);
+            this.PauseButton.Name = "PauseButton";
+            this.PauseButton.Size = new System.Drawing.Size(65, 65);
+            this.PauseButton.TabIndex = 4;
+            this.PauseButton.UseVisualStyleBackColor = true;
+            this.PauseButton.Click += new System.EventHandler(this.PauseButton_Click);
+            // 
+            // StopButton
+            // 
+            this.StopButton.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("StopButton.BackgroundImage")));
+            this.StopButton.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.StopButton.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.StopButton.Enabled = false;
+            this.StopButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.StopButton.ForeColor = System.Drawing.Color.White;
+            this.StopButton.Location = new System.Drawing.Point(249, 22);
+            this.StopButton.Name = "StopButton";
+            this.StopButton.Size = new System.Drawing.Size(65, 65);
+            this.StopButton.TabIndex = 3;
+            this.StopButton.UseVisualStyleBackColor = true;
+            this.StopButton.Click += new System.EventHandler(this.StopButton_Click);
+            // 
+            // RecordButton
+            // 
+            this.RecordButton.BackgroundImage = global::Timely.Properties.Resources.RecordingButton;
+            this.RecordButton.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.RecordButton.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.RecordButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.RecordButton.Location = new System.Drawing.Point(51, 22);
+            this.RecordButton.Name = "RecordButton";
+            this.RecordButton.Size = new System.Drawing.Size(65, 65);
+            this.RecordButton.TabIndex = 2;
+            this.RecordButton.UseVisualStyleBackColor = true;
+            this.RecordButton.Click += new System.EventHandler(this.RecordButton_Click);
+            // 
             // PreviewGroupBox
             // 
             this.PreviewGroupBox.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
@@ -96,6 +138,17 @@
             this.PreviewGroupBox.TabIndex = 5;
             this.PreviewGroupBox.TabStop = false;
             this.PreviewGroupBox.Text = "Preview";
+            // 
+            // PreviewPictureBox
+            // 
+            this.PreviewPictureBox.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(32)))), ((int)(((byte)(32)))));
+            this.PreviewPictureBox.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.PreviewPictureBox.Location = new System.Drawing.Point(3, 16);
+            this.PreviewPictureBox.Name = "PreviewPictureBox";
+            this.PreviewPictureBox.Size = new System.Drawing.Size(638, 173);
+            this.PreviewPictureBox.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.PreviewPictureBox.TabIndex = 7;
+            this.PreviewPictureBox.TabStop = false;
             // 
             // SettingsGroupBox
             // 
@@ -114,6 +167,46 @@
             this.SettingsGroupBox.TabIndex = 3;
             this.SettingsGroupBox.TabStop = false;
             this.SettingsGroupBox.Text = "Settings";
+            // 
+            // CaptureRateCategory
+            // 
+            this.CaptureRateCategory.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.CaptureRateCategory.FormattingEnabled = true;
+            this.CaptureRateCategory.Items.AddRange(new object[] {
+            "Second(s)",
+            "Minute(s)",
+            "Hour(s)"});
+            this.CaptureRateCategory.Location = new System.Drawing.Point(167, 71);
+            this.CaptureRateCategory.MaxDropDownItems = 3;
+            this.CaptureRateCategory.Name = "CaptureRateCategory";
+            this.CaptureRateCategory.Size = new System.Drawing.Size(76, 21);
+            this.CaptureRateCategory.TabIndex = 6;
+            // 
+            // CaptureRateValue
+            // 
+            this.CaptureRateValue.Location = new System.Drawing.Point(120, 72);
+            this.CaptureRateValue.Maximum = new decimal(new int[] {
+            60,
+            0,
+            0,
+            0});
+            this.CaptureRateValue.Name = "CaptureRateValue";
+            this.CaptureRateValue.Size = new System.Drawing.Size(41, 20);
+            this.CaptureRateValue.TabIndex = 5;
+            this.CaptureRateValue.Value = new decimal(new int[] {
+            1,
+            0,
+            0,
+            0});
+            // 
+            // CaptureRateLabel
+            // 
+            this.CaptureRateLabel.AutoSize = true;
+            this.CaptureRateLabel.Location = new System.Drawing.Point(9, 74);
+            this.CaptureRateLabel.Name = "CaptureRateLabel";
+            this.CaptureRateLabel.Size = new System.Drawing.Size(109, 13);
+            this.CaptureRateLabel.TabIndex = 4;
+            this.CaptureRateLabel.Text = "Capture Frame Every:";
             // 
             // FrameRateInput
             // 
@@ -160,99 +253,6 @@
             this.PauseButtonFlashTimer.Interval = 1000;
             this.PauseButtonFlashTimer.Tick += new System.EventHandler(this.PauseButtonFlashTimer_Tick);
             // 
-            // PauseButton
-            // 
-            this.PauseButton.BackgroundImage = global::Timely.Properties.Resources.PauseButton;
-            this.PauseButton.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.PauseButton.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.PauseButton.Enabled = false;
-            this.PauseButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.PauseButton.Location = new System.Drawing.Point(150, 22);
-            this.PauseButton.Name = "PauseButton";
-            this.PauseButton.Size = new System.Drawing.Size(65, 65);
-            this.PauseButton.TabIndex = 4;
-            this.PauseButton.UseVisualStyleBackColor = true;
-            this.PauseButton.Click += new System.EventHandler(this.PauseButton_Click);
-            // 
-            // StopButton
-            // 
-            this.StopButton.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("StopButton.BackgroundImage")));
-            this.StopButton.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.StopButton.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.StopButton.Enabled = false;
-            this.StopButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.StopButton.ForeColor = System.Drawing.Color.White;
-            this.StopButton.Location = new System.Drawing.Point(249, 22);
-            this.StopButton.Name = "StopButton";
-            this.StopButton.Size = new System.Drawing.Size(65, 65);
-            this.StopButton.TabIndex = 3;
-            this.StopButton.UseVisualStyleBackColor = true;
-            this.StopButton.Click += new System.EventHandler(this.StopButton_Click);
-            // 
-            // RecordButton
-            // 
-            this.RecordButton.BackgroundImage = global::Timely.Properties.Resources.RecordingButton;
-            this.RecordButton.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.RecordButton.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.RecordButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.RecordButton.Location = new System.Drawing.Point(51, 22);
-            this.RecordButton.Name = "RecordButton";
-            this.RecordButton.Size = new System.Drawing.Size(65, 65);
-            this.RecordButton.TabIndex = 2;
-            this.RecordButton.UseVisualStyleBackColor = true;
-            this.RecordButton.Click += new System.EventHandler(this.RecordButton_Click);
-            // 
-            // PreviewPictureBox
-            // 
-            this.PreviewPictureBox.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(32)))), ((int)(((byte)(32)))));
-            this.PreviewPictureBox.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.PreviewPictureBox.Location = new System.Drawing.Point(3, 16);
-            this.PreviewPictureBox.Name = "PreviewPictureBox";
-            this.PreviewPictureBox.Size = new System.Drawing.Size(638, 173);
-            this.PreviewPictureBox.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.PreviewPictureBox.TabIndex = 7;
-            this.PreviewPictureBox.TabStop = false;
-            // 
-            // CaptureRateLabel
-            // 
-            this.CaptureRateLabel.AutoSize = true;
-            this.CaptureRateLabel.Location = new System.Drawing.Point(9, 74);
-            this.CaptureRateLabel.Name = "CaptureRateLabel";
-            this.CaptureRateLabel.Size = new System.Drawing.Size(109, 13);
-            this.CaptureRateLabel.TabIndex = 4;
-            this.CaptureRateLabel.Text = "Capture Frame Every:";
-            // 
-            // CaptureRateValue
-            // 
-            this.CaptureRateValue.Location = new System.Drawing.Point(120, 72);
-            this.CaptureRateValue.Maximum = new decimal(new int[] {
-            60,
-            0,
-            0,
-            0});
-            this.CaptureRateValue.Name = "CaptureRateValue";
-            this.CaptureRateValue.Size = new System.Drawing.Size(41, 20);
-            this.CaptureRateValue.TabIndex = 5;
-            this.CaptureRateValue.Value = new decimal(new int[] {
-            1,
-            0,
-            0,
-            0});
-            // 
-            // CaptureRateCategory
-            // 
-            this.CaptureRateCategory.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.CaptureRateCategory.FormattingEnabled = true;
-            this.CaptureRateCategory.Items.AddRange(new object[] {
-            "Second(s)",
-            "Minute(s)",
-            "Hour(s)"});
-            this.CaptureRateCategory.Location = new System.Drawing.Point(167, 71);
-            this.CaptureRateCategory.MaxDropDownItems = 3;
-            this.CaptureRateCategory.Name = "CaptureRateCategory";
-            this.CaptureRateCategory.Size = new System.Drawing.Size(76, 21);
-            this.CaptureRateCategory.TabIndex = 6;
-            // 
             // InactivityTimer
             // 
             this.InactivityTimer.Interval = 60000;
@@ -272,11 +272,11 @@
             this.MainPanel.ResumeLayout(false);
             this.ControlsGroupBox.ResumeLayout(false);
             this.PreviewGroupBox.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.PreviewPictureBox)).EndInit();
             this.SettingsGroupBox.ResumeLayout(false);
             this.SettingsGroupBox.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.FrameRateInput)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.PreviewPictureBox)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.CaptureRateValue)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.FrameRateInput)).EndInit();
             this.ResumeLayout(false);
 
         }
